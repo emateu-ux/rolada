@@ -427,7 +427,7 @@ const LEVELS=[
  {id:'fleet',n:'Nivell 5',t:'Flota i aire net',d:'Flota gran i bona. Cal aire net i triar bé quan creuar.',brief:'Vent oscil·lant de 8 nusos i una flota de 15. Els bons ho llegeixen bé.',aids:{streaks:false,hint:false,lay:false,shadow:true}},
  {id:'mix',n:'Regata',t:'Regata lliure',d:'Un dia qualsevol: pot passar de tot.',brief:'Cap previsió. Mira l\'aigua i la brúixola des d\'abans de la sortida.',aids:{streaks:false,hint:false,lay:false}},
  {id:'full',wind:'mix',full:true,gap:40,n:'Recorregut',t:'Regata completa',d:'Cenyida, través, popa, porta i última cenyida fins a l\'arribada.',brief:'Recorregut sencer. Al través, orsa o arriba. A la popa, trasluchada quan calgui i vigila els de darrere. Tria bé la boia de la porta.',aids:{streaks:false,hint:true,lay:true,shadow:true}},
- {id:'bad',wind:'fleet',bad:true,n:'Nou',t:'Mala sortida',d:'Surts a la segona fila, tapat. Busca vent lliure i remunta.',brief:'Has sortit malament: ets a la segona fila, aturat i amb vaixells a sobre. Aguanta fins que s\'obri un forat o vira per sortir-ne. A veure quants en passes.',aids:{streaks:false,hint:false,lay:true,shadow:true}}];
+ {id:'bad',wind:'fleet',bad:true,dsp:.6,n:'Nou',t:'Mala sortida',d:'Surts a la segona fila, tapat. Busca vent lliure i remunta.',brief:'Has sortit malament: ets a la segona fila, aturat i amb vaixells al davant. Darrere d\'un vaixell vas més lent que ell, perquè et pren el vent. Primer busca vent lliure i després remunta. A veure quants en passes.',aids:{streaks:false,hint:false,lay:true,shadow:true}}];
 
 // ---------- venues: the typical winds of the places where they race (to be reviewed with the sailors)
 // loc = local knowledge: favoured side and share of the fleet that goes there first. cliff = more wind and a wind bend near one side (also used for a shore).
@@ -597,7 +597,7 @@ function stepBoat(b,t,dt){
   if(k==='reach')target=reachH(b,th,T,Lg.k==='reach'?b.off:0);
   else{const ft=fetchT(b,th,k,T);target=ft??courseH(b,th,k);if(b.duck>0&&ft==null&&k==='beat')target=th+(b.tack==='P'?75:-75)}
   let vt;if(b.tk>0){b.tk-=dt;b.h=norm(b.h+clamp(adiff(target,b.h),-38*dt,38*dt));vt=(b.gy?0.65:0.3/(G.W.chop||1))*polar(tws)}
-  else{b.h=norm(b.h+clamp(adiff(target,b.h),-25*dt,25*dt));vt=polar(tws)*speedF(Math.abs(adiff(b.h,th)))}
+  else{b.h=norm(b.h+clamp(adiff(target,b.h),-25*dt,25*dt));vt=polar(tws)*speedF(Math.abs(adiff(b.h,th)))*(1-(G.L.dsp||0)*b.dirty)}
   b.v+=(vt*b.sk-b.v)*Math.min(1,dt/4);
   const px=b.x,py=b.y;b.x+=b.v*Math.sin(b.h*R)*dt;b.y+=b.v*Math.cos(b.h*R)*dt;
   b.mean=b.mean==null?th:b.mean+adiff(th,b.mean)*Math.min(1,dt/(G.W.memT||120));

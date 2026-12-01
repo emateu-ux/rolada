@@ -117,7 +117,7 @@ Recorregut: sortida → cenyida → **través** → **popa** → **porta de sota
 - v4.11.2: l'arribada ja no és sempre al mateix lloc; a cada regata queda més per fora o més per dins de la porta.
 - Per confirmar: les dates de Torrevieja (la premsa diu 28-31 de gener i TracTrac 30 de gener - 2 de febrer) i on munten el camp.
 
-## v4.12 · Menys rolada, més pressió · Publicat (ara)
+## v4.12 · Menys rolada, més pressió · Publicat
 - Garda amb Ora: gairebé sense rolades (1 o 2° a cada costat). La dreta guanya per la ratxa de sota la pedra, no per la direcció. Ho va corregir el Loris després de navegar-hi.
 - Vents de terra establerts (mistral, mestral, ponent de Torrevieja): direcció més estable, amb un gir curt a cada ratxa.
 - Tèrmic de Saint-Raphaël i llebeig de Palma: rolades més petites. Fora l'oscil·lació lenta del tèrmic.
@@ -131,6 +131,12 @@ Recorregut: sortida → cenyida → **través** → **popa** → **porta de sota
 - Nou entrenament (idea del Loris): surts a la segona fila, tapat, i has de buscar vent lliure i remuntar. El lloc de la línia canvia a cada regata.
 - Estrelles: meitat de davant, primer terç, podi. Al resum: vaixells passats i segons fins a tenir vent lliure.
 - Per revisar amb els nens: si 12 m de desavantatge i el con d'aire brut de 40 m s'assemblen a la realitat.
+
+## v4.14 · Aire brut més fort a la Mala sortida · Publicat (ara)
+- Els nens: darrere d'un vaixell has d'anar més lent que ell, perquè et pren el vent, i primer has de buscar vent lliure. Abans només perdies un 7% a 13 m i seguir recte et feia passar de l'últim al 12è de 15.
+- Només a la Mala sortida: velocitat extra perduda amb l'aire brut (−28% pegat darrere, −15% a 13 m, −10% a 25 m, a 9 nusos). La resta de nivells i la Competició no canvien.
+- Text de l'encàrrec nou: ja no diu «aguanta», diu que busquis vent lliure primer.
+- Per confirmar amb els nens: si aquesta pèrdua s'assembla al que passa a l'aigua, i si cal estendre-la a tots els nivells (llavors cal recalibrar `N` i `COMPTUNE`).
 
 ## v5 · Sortida real
 - Compte enrere de 3 minuts accelerat; el vaixell es pot moure abans del senyal (accelerar, frenar, virar).
