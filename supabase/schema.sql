@@ -231,3 +231,24 @@ grant execute on function public.rolada_challenge_create(text, uuid, text, bigin
 grant execute on function public.rolada_challenges(text) to anon, authenticated;
 grant execute on function public.rolada_challenge_get(text, bigint) to anon, authenticated;
 grant execute on function public.rolada_challenge_try(text, bigint, uuid, real) to anon, authenticated;
+
+-- Keepalive: the free plan pauses a project after 7 days without activity.
+-- A read through rolada_players_list was not enough (paused on 10/12/2026), so the weekly
+-- workflow calls this function, which writes one row (always the same one) to the database.
+create table if not exists public.rolada_keepalive (
+  id integer primary key default 1 check (id = 1),
+  last_ping timestamptz not null default now(),
+  n bigint not null default 0
+);
+alter table public.rolada_keepalive enable row level security;
+revoke all on public.rolada_keepalive from anon, authenticated;
+
+create or replace function public.rolada_ping()
+returns timestamptz
+language sql security definer set search_path = public as $$
+  insert into public.rolada_keepalive as k (id, last_ping, n) values (1, now(), 1)
+  on conflict (id) do update set last_ping = now(), n = k.n + 1
+  returning k.last_ping
+$$;
+revoke execute on function public.rolada_ping() from public;
+grant execute on function public.rolada_ping() to anon, authenticated;
